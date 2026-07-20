@@ -22,6 +22,11 @@ const details = [
   },
 ];
 
+const revealTransition = {
+  duration: 0.8,
+  ease: [0.22, 1, 0.36, 1],
+};
+
 function WeddingDetails() {
   return (
     <section
@@ -51,9 +56,11 @@ function WeddingDetails() {
         }}
         viewport={{
           once: true,
+          amount: 0.1,
         }}
         transition={{
           duration: 1.2,
+          ease: [0.22, 1, 0.36, 1],
         }}
         className="
           pointer-events-none
@@ -65,10 +72,28 @@ function WeddingDetails() {
           rounded-full
           bg-white/50
           blur-3xl
+          will-change-transform
         "
       />
 
-      <div
+      <motion.div
+        initial={{
+          opacity: 0,
+          scale: 0.85,
+        }}
+        whileInView={{
+          opacity: 1,
+          scale: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.1,
+        }}
+        transition={{
+          duration: 1.4,
+          delay: 0.15,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className="
           pointer-events-none
           absolute
@@ -79,6 +104,7 @@ function WeddingDetails() {
           rounded-full
           bg-[#F6DDE3]
           blur-3xl
+          will-change-transform
         "
       />
 
@@ -90,7 +116,7 @@ function WeddingDetails() {
         <motion.div
           initial={{
             opacity: 0,
-            y: 30,
+            y: 24,
           }}
           whileInView={{
             opacity: 1,
@@ -98,33 +124,71 @@ function WeddingDetails() {
           }}
           viewport={{
             once: true,
-            amount: 0.5,
+            amount: 0.25,
           }}
-          transition={{
-            duration: 0.8,
-          }}
+          transition={revealTransition}
           className="
             mx-auto
             max-w-2xl
             text-center
+            will-change-transform
           "
         >
           {/* Decoration */}
 
-          <div
+          <motion.div
+            initial={{
+              opacity: 0,
+              scaleX: 0.7,
+            }}
+            whileInView={{
+              opacity: 1,
+              scaleX: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="
               flex
               items-center
               justify-center
               gap-3
+              will-change-transform
             "
           >
             <span className="h-px w-10 bg-[#C98296]" />
 
-            <span className="text-sm text-[#C9A86A]">✦</span>
+            <motion.span
+              initial={{
+                opacity: 0,
+                scale: 0.5,
+                rotate: -20,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+                rotate: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-sm text-[#C9A86A]"
+            >
+              ✦
+            </motion.span>
 
             <span className="h-px w-10 bg-[#C98296]" />
-          </div>
+          </motion.div>
 
           <p
             className="
@@ -136,7 +200,7 @@ function WeddingDetails() {
               text-[#A95770]
             "
           >
-            The Weding Details
+            The Wedding Details
           </p>
 
           <h2
@@ -145,6 +209,7 @@ function WeddingDetails() {
               font-serif
               text-4xl
               font-light
+              leading-tight
               text-[#332B2E]
               sm:text-5xl
               lg:text-6xl
@@ -193,23 +258,29 @@ function WeddingDetails() {
                 key={detail.label}
                 initial={{
                   opacity: 0,
-                  y: 40,
+                  y: 35,
+                  scale: 0.97,
                 }}
                 whileInView={{
                   opacity: 1,
                   y: 0,
+                  scale: 1,
                 }}
                 viewport={{
                   once: true,
-                  amount: 0.3,
+                  amount: 0.2,
                 }}
                 transition={{
-                  duration: 0.7,
-                  delay: index * 0.15,
-                  ease: [0.22, 1, 0.36, 1],
+                  ...revealTransition,
+                  duration: 0.75,
+                  delay: index * 0.12,
                 }}
                 whileHover={{
                   y: -6,
+                  transition: {
+                    duration: 0.3,
+                    ease: "easeOut",
+                  },
                 }}
                 className="
                   group
@@ -223,6 +294,7 @@ function WeddingDetails() {
                   transition-shadow
                   duration-500
                   hover:shadow-[0_25px_70px_rgba(169,87,112,0.13)]
+                  will-change-transform
                 "
               >
                 <div
@@ -242,12 +314,39 @@ function WeddingDetails() {
                     text-center
                   "
                 >
-                  {/* Icon */}
+                  {/* =========================================
+                      ICON
+                  ========================================== */}
 
                   <motion.div
+                    initial={{
+                      opacity: 0,
+                      scale: 0.7,
+                      rotate: -10,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      scale: 1,
+                      rotate: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.12 + 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     whileHover={{
                       rotate: 5,
                       scale: 1.08,
+                      transition: {
+                        duration: 0.3,
+                        ease: "easeOut",
+                      },
+                    }}
+                    animate={{
+                      y: [0, -3, 0],
                     }}
                     className="
                       flex
@@ -258,14 +357,32 @@ function WeddingDetails() {
                       rounded-full
                       bg-[#FCECEF]
                       text-[#A95770]
+                      will-change-transform
                     "
                   >
                     <Icon size={24} strokeWidth={1.3} />
                   </motion.div>
 
-                  {/* Label */}
+                  {/* =========================================
+                      LABEL
+                  ========================================== */}
 
-                  <p
+                  <motion.p
+                    initial={{
+                      opacity: 0,
+                      y: 10,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.12 + 0.25,
+                    }}
                     className="
                       mt-7
                       text-[10px]
@@ -276,11 +393,29 @@ function WeddingDetails() {
                     "
                   >
                     {detail.label}
-                  </p>
+                  </motion.p>
 
-                  {/* Main value */}
+                  {/* =========================================
+                      MAIN VALUE
+                  ========================================== */}
 
-                  <h3
+                  <motion.h3
+                    initial={{
+                      opacity: 0,
+                      y: 12,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.12 + 0.32,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className="
                       mt-4
                       font-serif
@@ -291,11 +426,28 @@ function WeddingDetails() {
                     "
                   >
                     {detail.value}
-                  </h3>
+                  </motion.h3>
 
-                  {/* Secondary value */}
+                  {/* =========================================
+                      SECONDARY VALUE
+                  ========================================== */}
 
-                  <p
+                  <motion.p
+                    initial={{
+                      opacity: 0,
+                      y: 8,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.12 + 0.4,
+                    }}
                     className="
                       mt-2
                       text-sm
@@ -303,7 +455,7 @@ function WeddingDetails() {
                     "
                   >
                     {detail.subValue}
-                  </p>
+                  </motion.p>
                 </div>
               </motion.div>
             );
@@ -325,15 +477,18 @@ function WeddingDetails() {
           }}
           viewport={{
             once: true,
+            amount: 0.4,
           }}
           transition={{
             duration: 0.8,
-            delay: 0.4,
+            delay: 0.2,
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="
             mt-12
             text-center
             sm:mt-16
+            will-change-transform
           "
         >
           <p
@@ -348,21 +503,49 @@ function WeddingDetails() {
             We can't wait to celebrate with you.
           </p>
 
-          <div
+          <motion.div
+            initial={{
+              opacity: 0,
+              scaleX: 0.7,
+            }}
+            whileInView={{
+              opacity: 1,
+              scaleX: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.25,
+            }}
             className="
               mt-5
               flex
               items-center
               justify-center
               gap-2
+              will-change-transform
             "
           >
             <span className="h-px w-8 bg-[#E2BDC8]" />
 
-            <span className="text-xs text-[#C9A86A]">♡</span>
+            <motion.span
+              animate={{
+                scale: [1, 1.12, 1],
+              }}
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="text-xs text-[#C9A86A]"
+            >
+              ♡
+            </motion.span>
 
             <span className="h-px w-8 bg-[#E2BDC8]" />
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

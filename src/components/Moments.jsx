@@ -224,17 +224,17 @@ function Moments() {
             "
           >
             {/* =========================================
-                GALLERY GRID
-            ========================================== */}
+    GALLERY GRID
+========================================= */}
             <div
               className="
-                grid
-                grid-cols-2
-                gap-2
-                sm:gap-3
-                lg:grid-cols-12
-                lg:gap-4
-              "
+    grid
+    grid-cols-2
+    gap-2
+    sm:gap-3
+    lg:grid-cols-12
+    lg:gap-4
+  "
             >
               {/* IMAGE 1 */}
               <GalleryImage
@@ -242,10 +242,10 @@ function Moments() {
                 index={0}
                 onClick={() => setSelectedIndex(0)}
                 className="
-                  aspect-[4/5]
-                  lg:col-span-4
-                  lg:row-span-2
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:row-span-2
+    "
               />
 
               {/* IMAGE 2 */}
@@ -254,10 +254,10 @@ function Moments() {
                 index={1}
                 onClick={() => setSelectedIndex(1)}
                 className="
-                  aspect-square
-                  lg:col-span-4
-                  lg:aspect-[4/3]
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:aspect-[4/3]
+    "
               />
 
               {/* IMAGE 3 */}
@@ -266,11 +266,11 @@ function Moments() {
                 index={2}
                 onClick={() => setSelectedIndex(2)}
                 className="
-                  aspect-square
-                  lg:col-span-4
-                  lg:row-span-2
-                  lg:aspect-[4/5]
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:row-span-2
+      lg:aspect-[4/5]
+    "
               />
 
               {/* IMAGE 4 */}
@@ -279,10 +279,10 @@ function Moments() {
                 index={3}
                 onClick={() => setSelectedIndex(3)}
                 className="
-                  aspect-square
-                  lg:col-span-4
-                  lg:aspect-[4/3]
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:aspect-[4/3]
+    "
               />
 
               {/* IMAGE 5 */}
@@ -291,10 +291,10 @@ function Moments() {
                 index={4}
                 onClick={() => setSelectedIndex(4)}
                 className="
-                  aspect-[4/5]
-                  lg:col-span-4
-                  lg:aspect-square
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:aspect-square
+    "
               />
 
               {/* IMAGE 6 */}
@@ -303,10 +303,10 @@ function Moments() {
                 index={5}
                 onClick={() => setSelectedIndex(5)}
                 className="
-                  aspect-[4/5]
-                  lg:col-span-4
-                  lg:aspect-square
-                "
+      aspect-[4/5]        /* Mobile: same height */
+      lg:col-span-4
+      lg:aspect-square
+    "
               />
             </div>
           </motion.div>

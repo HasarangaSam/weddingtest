@@ -41,27 +41,43 @@ function Hero() {
         <motion.div
           initial={{
             scale: 1.08,
+            opacity: 0,
           }}
           animate={{
             scale: 1,
+            opacity: 1,
           }}
           transition={{
-            duration: 2,
+            duration: 1.8,
             ease: [0.22, 1, 0.36, 1],
           }}
           className="
             absolute
             inset-0
+            will-change-transform
           "
         >
-          <img
+          <motion.img
             src={heroImage}
             alt="Binura and Upeksha"
+            initial={{
+              scale: 1.02,
+            }}
+            animate={{
+              scale: [1.02, 1, 1.02],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              repeatType: "mirror",
+              ease: "easeInOut",
+            }}
             className="
               h-full
               w-full
               object-cover
               object-center
+              will-change-transform
             "
           />
         </motion.div>
@@ -70,7 +86,18 @@ function Hero() {
             IMAGE OVERLAY
         ========================================== */}
 
-        <div
+        <motion.div
+          initial={{
+            opacity: 0,
+          }}
+          animate={{
+            opacity: 1,
+          }}
+          transition={{
+            duration: 1.6,
+            delay: 0.2,
+            ease: "easeOut",
+          }}
           className="
             absolute
             inset-0
@@ -85,7 +112,18 @@ function Hero() {
             SOFT PINK TINT
         ========================================== */}
 
-        <div
+        <motion.div
+          initial={{
+            opacity: 0,
+          }}
+          animate={{
+            opacity: 1,
+          }}
+          transition={{
+            duration: 1.8,
+            delay: 0.3,
+            ease: "easeOut",
+          }}
           className="
             absolute
             inset-0
@@ -101,15 +139,16 @@ function Hero() {
         <motion.div
           initial={{
             opacity: 0,
-            y: -20,
+            y: -12,
           }}
           animate={{
             opacity: 1,
             y: 0,
           }}
           transition={{
-            duration: 1,
-            delay: 0.4,
+            duration: 0.9,
+            delay: 0.5,
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="
             absolute
@@ -123,11 +162,61 @@ function Hero() {
             sm:top-10
           "
         >
-          <span className="h-px w-10 bg-white/60 sm:w-16" />
+          <motion.span
+            initial={{
+              width: 0,
+              opacity: 0,
+            }}
+            animate={{
+              width: "2.5rem",
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.7,
+              ease: "easeOut",
+            }}
+            className="
+              h-px
+              bg-white/60
+              sm:w-16
+            "
+          />
 
-          <span className="text-sm">✦</span>
+          <motion.span
+            animate={{
+              rotate: [0, 8, -8, 0],
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="text-sm"
+          >
+            ✦
+          </motion.span>
 
-          <span className="h-px w-10 bg-white/60 sm:w-16" />
+          <motion.span
+            initial={{
+              width: 0,
+              opacity: 0,
+            }}
+            animate={{
+              width: "2.5rem",
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.7,
+              ease: "easeOut",
+            }}
+            className="
+              h-px
+              bg-white/60
+              sm:w-16
+            "
+          />
         </motion.div>
 
         {/* =========================================
@@ -157,15 +246,16 @@ function Hero() {
           <motion.p
             initial={{
               opacity: 0,
-              y: 20,
+              y: 12,
             }}
             animate={{
               opacity: 1,
               y: 0,
             }}
             transition={{
-              duration: 0.9,
-              delay: 0.6,
+              duration: 0.8,
+              delay: 0.65,
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="
               text-[10px]
@@ -184,19 +274,38 @@ function Hero() {
           <motion.div
             initial={{
               opacity: 0,
-              y: 30,
+              y: 20,
+              scale: 0.97,
             }}
             animate={{
               opacity: 1,
               y: 0,
+              scale: 1,
             }}
             transition={{
               duration: 1,
-              delay: 0.8,
+              delay: 0.85,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-7"
+            className="
+              mt-7
+              will-change-transform
+            "
           >
-            <h1
+            <motion.h1
+              initial={{
+                opacity: 0,
+                y: 12,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.8,
+                delay: 0.9,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="
                 font-serif
                 text-6xl
@@ -208,9 +317,22 @@ function Hero() {
               "
             >
               Binura
-            </h1>
+            </motion.h1>
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0.7,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                duration: 0.7,
+                delay: 1.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="
                 my-1
                 font-serif
@@ -222,9 +344,22 @@ function Hero() {
               "
             >
               &
-            </div>
+            </motion.div>
 
-            <h1
+            <motion.h1
+              initial={{
+                opacity: 0,
+                y: 12,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.8,
+                delay: 1.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="
                 font-serif
                 text-6xl
@@ -236,7 +371,7 @@ function Hero() {
               "
             >
               Upeksha
-            </h1>
+            </motion.h1>
           </motion.div>
 
           {/* Decorative symbol */}
@@ -245,14 +380,17 @@ function Hero() {
             initial={{
               opacity: 0,
               scale: 0.5,
+              rotate: -20,
             }}
             animate={{
               opacity: 1,
               scale: 1,
+              rotate: 0,
             }}
             transition={{
               duration: 0.7,
-              delay: 1.2,
+              delay: 1.45,
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="
               mt-7
@@ -268,7 +406,7 @@ function Hero() {
           <motion.div
             initial={{
               opacity: 0,
-              y: 15,
+              y: 10,
             }}
             animate={{
               opacity: 1,
@@ -276,7 +414,8 @@ function Hero() {
             }}
             transition={{
               duration: 0.8,
-              delay: 1.4,
+              delay: 1.55,
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="
               mt-5
@@ -304,7 +443,7 @@ function Hero() {
           <motion.div
             initial={{
               opacity: 0,
-              y: 15,
+              y: 10,
             }}
             animate={{
               opacity: 1,
@@ -312,7 +451,8 @@ function Hero() {
             }}
             transition={{
               duration: 0.8,
-              delay: 1.6,
+              delay: 1.7,
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="
               mt-3
@@ -341,13 +481,16 @@ function Hero() {
         <motion.div
           initial={{
             opacity: 0,
+            y: 8,
           }}
           animate={{
             opacity: 1,
+            y: 0,
           }}
           transition={{
-            duration: 1,
-            delay: 2.4,
+            duration: 0.9,
+            delay: 2,
+            ease: "easeOut",
           }}
           className="
             absolute
@@ -373,10 +516,11 @@ function Hero() {
 
           <motion.span
             animate={{
-              y: [0, 5, 0],
+              y: [0, 4, 0],
+              opacity: [0.65, 1, 0.65],
             }}
             transition={{
-              duration: 1.5,
+              duration: 2,
               repeat: Infinity,
               ease: "easeInOut",
             }}

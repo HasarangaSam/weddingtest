@@ -20,7 +20,16 @@ function Couple() {
           DECORATIVE BACKGROUND
       ========================================== */}
 
-      <div
+      <motion.div
+        animate={{
+          y: [0, 15, 0],
+          x: [0, 8, 0],
+        }}
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         className="
           pointer-events-none
           absolute
@@ -34,7 +43,16 @@ function Couple() {
         "
       />
 
-      <div
+      <motion.div
+        animate={{
+          y: [0, -18, 0],
+          x: [0, -8, 0],
+        }}
+        transition={{
+          duration: 14,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         className="
           pointer-events-none
           absolute
@@ -55,7 +73,7 @@ function Couple() {
       <motion.div
         initial={{
           opacity: 0,
-          y: 50,
+          y: 35,
         }}
         whileInView={{
           opacity: 1,
@@ -63,7 +81,7 @@ function Couple() {
         }}
         viewport={{
           once: true,
-          amount: 0.2,
+          amount: 0.12,
         }}
         transition={{
           duration: 0.9,
@@ -101,18 +119,18 @@ function Couple() {
           <motion.div
             initial={{
               opacity: 0,
-              x: -40,
+              y: 25,
             }}
             whileInView={{
               opacity: 1,
-              x: 0,
+              y: 0,
             }}
             viewport={{
               once: true,
-              amount: 0.3,
+              amount: 0.15,
             }}
             transition={{
-              duration: 1,
+              duration: 0.9,
               delay: 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
@@ -128,12 +146,28 @@ function Couple() {
             <motion.img
               src={coupleImage}
               alt="Binura and Upeksha"
-              whileHover={{
+              initial={{
                 scale: 1.04,
               }}
+              whileInView={{
+                scale: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              animate={{
+                scale: [1, 1.015, 1],
+              }}
               transition={{
-                duration: 0.8,
-                ease: "easeOut",
+                scale: {
+                  duration: 16,
+                  repeat: Infinity,
+                  repeatType: "mirror",
+                  ease: "easeInOut",
+                },
+              }}
+              whileHover={{
+                scale: 1.04,
               }}
               className="
                 absolute
@@ -141,12 +175,26 @@ function Couple() {
                 h-full
                 w-full
                 object-cover
+                will-change-transform
               "
             />
 
             {/* Image overlay */}
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+              }}
+              whileInView={{
+                opacity: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 1.2,
+                delay: 0.2,
+              }}
               className="
                 absolute
                 inset-0
@@ -159,7 +207,23 @@ function Couple() {
 
             {/* Image decoration */}
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 12,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.7,
+                delay: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="
                 absolute
                 bottom-6
@@ -178,7 +242,7 @@ function Couple() {
               "
             >
               Together, always
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* =========================================
@@ -188,18 +252,18 @@ function Couple() {
           <motion.div
             initial={{
               opacity: 0,
-              x: 40,
+              y: 25,
             }}
             whileInView={{
               opacity: 1,
-              x: 0,
+              y: 0,
             }}
             viewport={{
               once: true,
-              amount: 0.3,
+              amount: 0.15,
             }}
             transition={{
-              duration: 1,
+              duration: 0.9,
               delay: 0.2,
               ease: [0.22, 1, 0.36, 1],
             }}
@@ -217,7 +281,22 @@ function Couple() {
           >
             {/* Small heading */}
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+                x: -10,
+              }}
+              whileInView={{
+                opacity: 1,
+                x: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: 0.35,
+              }}
               className="
                 flex
                 items-center
@@ -237,11 +316,27 @@ function Couple() {
               >
                 A Little About Us
               </p>
-            </div>
+            </motion.div>
 
             {/* Main heading */}
 
-            <h2
+            <motion.h2
+              initial={{
+                opacity: 0,
+                y: 15,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.8,
+                delay: 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="
                 mt-7
                 font-serif
@@ -258,21 +353,66 @@ function Couple() {
               one beautiful
               <br />
               journey.
-            </h2>
+            </motion.h2>
 
             {/* Decorative heart */}
 
-            <div className="mt-7">
-              <Heart
-                size={22}
-                strokeWidth={1.3}
-                className="fill-[#F6DDE3] text-[#C98296]"
-              />
-            </div>
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0.6,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-7"
+            >
+              <motion.div
+                animate={{
+                  scale: [1, 1.08, 1],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="inline-flex"
+              >
+                <Heart
+                  size={22}
+                  strokeWidth={1.3}
+                  className="fill-[#F6DDE3] text-[#C98296]"
+                />
+              </motion.div>
+            </motion.div>
 
             {/* Names */}
 
-            <h3
+            <motion.h3
+              initial={{
+                opacity: 0,
+                y: 10,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.7,
+                delay: 0.65,
+              }}
               className="
                 mt-6
                 font-serif
@@ -283,11 +423,26 @@ function Couple() {
               "
             >
               Binura & Upeksha
-            </h3>
+            </motion.h3>
 
             {/* Description */}
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 12,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.8,
+                delay: 0.75,
+              }}
               className="
                 mt-6
                 space-y-4
@@ -314,11 +469,26 @@ function Couple() {
                 surrounding us, we are excited to begin the next chapter of our
                 story together.
               </p>
-            </div>
+            </motion.div>
 
             {/* Signature-style ending */}
 
-            <div
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 12,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.7,
+                delay: 0.9,
+              }}
               className="
                 mt-8
                 border-t
@@ -336,7 +506,7 @@ function Couple() {
               >
                 And this is only the beginning...
               </p>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </motion.div>
