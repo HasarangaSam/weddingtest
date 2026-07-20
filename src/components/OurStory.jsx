@@ -52,20 +52,18 @@ function StoryCard({ item, index }) {
       <motion.div
         initial={{
           opacity: 0,
-          y: 30,
-          x: 0,
+          x: item.position === "left" ? -50 : 50,
         }}
         whileInView={{
           opacity: 1,
-          y: 0,
           x: 0,
         }}
         viewport={{
           once: true,
-          amount: 0.12,
+          amount: 0.25,
         }}
         transition={{
-          duration: 0.85,
+          duration: 0.9,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="
@@ -75,8 +73,6 @@ function StoryCard({ item, index }) {
           bg-white
           p-2
           shadow-[0_20px_60px_rgba(169,87,112,0.08)]
-          will-change-transform
-          lg:transform-gpu
         "
       >
         <div
@@ -91,53 +87,23 @@ function StoryCard({ item, index }) {
           <motion.img
             src={item.image}
             alt={item.title}
-            initial={{
-              scale: 1.04,
-            }}
-            whileInView={{
-              scale: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            animate={{
-              scale: [1, 1.015, 1],
-            }}
-            transition={{
-              scale: {
-                duration: 16,
-                repeat: Infinity,
-                repeatType: "mirror",
-                ease: "easeInOut",
-              },
-            }}
             whileHover={{
               scale: 1.05,
+            }}
+            transition={{
+              duration: 0.8,
+              ease: "easeOut",
             }}
             className="
               h-full
               w-full
               object-cover
-              will-change-transform
             "
           />
 
           {/* Image overlay */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            whileInView={{
-              opacity: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 1,
-              delay: 0.15,
-            }}
+          <div
             className="
               absolute
               inset-0
@@ -149,23 +115,7 @@ function StoryCard({ item, index }) {
 
           {/* Image number */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.8,
-            }}
-            whileInView={{
-              opacity: 1,
-              scale: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-              delay: 0.3,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             className="
               absolute
               left-5
@@ -186,7 +136,7 @@ function StoryCard({ item, index }) {
             "
           >
             0{index + 1}
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 
@@ -197,7 +147,7 @@ function StoryCard({ item, index }) {
       <motion.div
         initial={{
           opacity: 0,
-          y: 25,
+          y: 40,
         }}
         whileInView={{
           opacity: 1,
@@ -205,38 +155,22 @@ function StoryCard({ item, index }) {
         }}
         viewport={{
           once: true,
-          amount: 0.12,
+          amount: 0.3,
         }}
         transition={{
-          duration: 0.85,
-          delay: 0.12,
+          duration: 0.9,
+          delay: 0.15,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="
           relative
           px-2
           lg:px-4
-          will-change-transform
         "
       >
         {/* Year / Label */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            x: -8,
-          }}
-          whileInView={{
-            opacity: 1,
-            x: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.6,
-            delay: 0.25,
-          }}
+        <div
           className="
             flex
             items-center
@@ -256,27 +190,11 @@ function StoryCard({ item, index }) {
           >
             {item.year}
           </span>
-        </motion.div>
+        </div>
 
         {/* Title */}
 
-        <motion.h3
-          initial={{
-            opacity: 0,
-            y: 12,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.75,
-            delay: 0.3,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <h3
           className="
             mt-6
             font-serif
@@ -288,26 +206,11 @@ function StoryCard({ item, index }) {
           "
         >
           {item.title}
-        </motion.h3>
+        </h3>
 
         {/* Description */}
 
-        <motion.p
-          initial={{
-            opacity: 0,
-            y: 12,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.75,
-            delay: 0.42,
-          }}
+        <p
           className="
             mt-6
             max-w-lg
@@ -319,56 +222,28 @@ function StoryCard({ item, index }) {
           "
         >
           {item.description}
-        </motion.p>
+        </p>
 
         {/* Decorative line */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            scaleX: 0.6,
-          }}
-          whileInView={{
-            opacity: 1,
-            scaleX: 1,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.7,
-            delay: 0.55,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <div
           className="
             mt-8
             flex
-            origin-left
             items-center
             gap-3
           "
         >
           <span className="h-px w-12 bg-[#F0DDE2]" />
 
-          <motion.div
-            animate={{
-              scale: [1, 1.08, 1],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <Heart
-              size={16}
-              strokeWidth={1.3}
-              className="fill-[#F6DDE3] text-[#C98296]"
-            />
-          </motion.div>
+          <Heart
+            size={16}
+            strokeWidth={1.3}
+            className="fill-[#F6DDE3] text-[#C98296]"
+          />
 
           <span className="h-px w-12 bg-[#F0DDE2]" />
-        </motion.div>
+        </div>
       </motion.div>
     </div>
   );
@@ -392,16 +267,7 @@ function OurStory() {
           BACKGROUND DECORATION
       ========================================== */}
 
-      <motion.div
-        animate={{
-          y: [0, 18, 0],
-          x: [0, -8, 0],
-        }}
-        transition={{
-          duration: 14,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -415,16 +281,7 @@ function OurStory() {
         "
       />
 
-      <motion.div
-        animate={{
-          y: [0, -15, 0],
-          x: [0, 8, 0],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -446,7 +303,7 @@ function OurStory() {
         <motion.div
           initial={{
             opacity: 0,
-            y: 20,
+            y: 30,
           }}
           whileInView={{
             opacity: 1,
@@ -454,11 +311,10 @@ function OurStory() {
           }}
           viewport={{
             once: true,
-            amount: 0.2,
+            amount: 0.5,
           }}
           transition={{
             duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
           }}
           className="
             mx-auto
@@ -466,21 +322,7 @@ function OurStory() {
             text-center
           "
         >
-          <motion.div
-            initial={{
-              opacity: 0,
-              scaleX: 0.7,
-            }}
-            whileInView={{
-              opacity: 1,
-              scaleX: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-            }}
+          <div
             className="
               flex
               items-center
@@ -490,22 +332,10 @@ function OurStory() {
           >
             <span className="h-px w-10 bg-[#C98296]" />
 
-            <motion.span
-              animate={{
-                rotate: [0, 8, -8, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="text-sm text-[#C9A86A]"
-            >
-              ✦
-            </motion.span>
+            <span className="text-sm text-[#C9A86A]">✦</span>
 
             <span className="h-px w-10 bg-[#C98296]" />
-          </motion.div>
+          </div>
 
           <p
             className="
@@ -568,22 +398,7 @@ function OurStory() {
         >
           {/* Center Timeline Line */}
 
-          <motion.div
-            initial={{
-              scaleY: 0,
-              transformOrigin: "top",
-            }}
-            whileInView={{
-              scaleY: 1,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.05,
-            }}
-            transition={{
-              duration: 1.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             className="
               absolute
               bottom-0
@@ -610,7 +425,7 @@ function OurStory() {
               <motion.div
                 initial={{
                   opacity: 0,
-                  scale: 0.4,
+                  scale: 0,
                 }}
                 whileInView={{
                   opacity: 1,
@@ -618,14 +433,11 @@ function OurStory() {
                 }}
                 viewport={{
                   once: true,
-                  amount: 0.2,
+                  amount: 0.5,
                 }}
                 transition={{
-                  duration: 0.6,
-                  delay: 0.15,
-                  type: "spring",
-                  stiffness: 180,
-                  damping: 18,
+                  duration: 0.5,
+                  delay: 0.2,
                 }}
                 className="
                   absolute
@@ -646,16 +458,7 @@ function OurStory() {
                   lg:-translate-x-1/2
                 "
               >
-                <motion.span
-                  animate={{
-                    scale: [1, 1.15, 1],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: index * 0.3,
-                  }}
+                <span
                   className="
                     h-2
                     w-2
@@ -676,7 +479,7 @@ function OurStory() {
           <motion.div
             initial={{
               opacity: 0,
-              y: 25,
+              y: 40,
             }}
             whileInView={{
               opacity: 1,
@@ -684,11 +487,10 @@ function OurStory() {
             }}
             viewport={{
               once: true,
-              amount: 0.15,
+              amount: 0.4,
             }}
             transition={{
               duration: 0.9,
-              ease: [0.22, 1, 0.36, 1],
             }}
             className="
               relative
@@ -754,20 +556,7 @@ function OurStory() {
                 begin the most beautiful chapter of all.
               </p>
 
-              <motion.div
-                animate={{
-                  rotate: [0, 8, -8, 0],
-                  scale: [1, 1.05, 1],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="mt-7 text-[#C98296]"
-              >
-                ✦
-              </motion.div>
+              <div className="mt-7 text-[#C98296]">✦</div>
             </div>
           </motion.div>
         </div>

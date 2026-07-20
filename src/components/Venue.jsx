@@ -28,12 +28,12 @@ function Venue() {
         className="
           pointer-events-none
           absolute
-          -right-48
-          top-1/4
-          h-[500px]
-          w-[500px]
+          -right-40
+          top-1/3
+          h-96
+          w-96
           rounded-full
-          bg-[#FCECEF]/70
+          bg-[#FCECEF]
           blur-3xl
         "
       />
@@ -42,12 +42,12 @@ function Venue() {
         className="
           pointer-events-none
           absolute
-          -left-48
+          -left-40
           bottom-0
-          h-[500px]
-          w-[500px]
+          h-96
+          w-96
           rounded-full
-          bg-[#F6DDE3]/50
+          bg-[#F6DDE3]/60
           blur-3xl
         "
       />
@@ -72,7 +72,6 @@ function Venue() {
           }}
           transition={{
             duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
           }}
           className="
             mx-auto
@@ -80,8 +79,6 @@ function Venue() {
             text-center
           "
         >
-          {/* Decorative divider */}
-
           <div
             className="
               flex
@@ -97,8 +94,6 @@ function Venue() {
             <span className="h-px w-10 bg-[#C98296]" />
           </div>
 
-          {/* Eyebrow */}
-
           <p
             className="
               mt-5
@@ -112,15 +107,13 @@ function Venue() {
             The Venue
           </p>
 
-          {/* Heading */}
-
           <h2
             className="
               mt-5
               font-serif
               text-4xl
               font-light
-              leading-[1.15]
+              leading-tight
               text-[#332B2E]
               sm:text-5xl
               lg:text-6xl
@@ -131,13 +124,11 @@ function Venue() {
             celebrate love.
           </h2>
 
-          {/* Description */}
-
           <p
             className="
               mx-auto
               mt-6
-              max-w-xl
+              max-w-lg
               text-sm
               leading-7
               text-[#806B70]
@@ -150,17 +141,17 @@ function Venue() {
         </motion.div>
 
         {/* =========================================
-            MAIN VENUE LAYOUT
+            VENUE CONTENT
         ========================================== */}
 
         <div
           className="
-            mt-16
+            mt-14
             grid
-            gap-6
+            gap-5
             sm:mt-20
             lg:grid-cols-12
-            lg:gap-8
+            lg:gap-6
           "
         >
           {/* =========================================
@@ -185,7 +176,6 @@ function Venue() {
               ease: [0.22, 1, 0.36, 1],
             }}
             className="
-              group
               relative
               overflow-hidden
               rounded-[2.5rem]
@@ -193,23 +183,19 @@ function Venue() {
               border-white
               bg-white
               p-2
-              shadow-[0_25px_80px_rgba(169,87,112,0.09)]
+              shadow-[0_25px_80px_rgba(169,87,112,0.08)]
               lg:col-span-7
             "
           >
             <div
               className="
                 relative
-                h-[480px]
+                h-[420px]
                 overflow-hidden
                 rounded-[2rem]
-                sm:h-[600px]
-                lg:h-full
-                lg:min-h-[680px]
+                sm:h-[550px]
               "
             >
-              {/* Venue Image */}
-
               <motion.img
                 src={venueImage}
                 alt="Avenra Gardens wedding venue"
@@ -217,58 +203,30 @@ function Venue() {
                   scale: 1.04,
                 }}
                 transition={{
-                  duration: 1.2,
+                  duration: 1,
                   ease: "easeOut",
                 }}
                 className="
-                  absolute
-                  inset-0
                   h-full
                   w-full
                   object-cover
                 "
               />
 
-              {/* Image Overlay */}
+              {/* Image overlay */}
 
               <div
                 className="
                   absolute
                   inset-0
                   bg-gradient-to-t
-                  from-[#2B2528]/65
-                  via-[#2B2528]/5
+                  from-black/40
+                  via-transparent
                   to-transparent
                 "
               />
 
-              {/* Top Label */}
-
-              <div
-                className="
-                  absolute
-                  left-5
-                  top-5
-                  rounded-full
-                  border
-                  border-white/30
-                  bg-black/10
-                  px-4
-                  py-2
-                  text-[9px]
-                  font-medium
-                  uppercase
-                  tracking-[0.3em]
-                  text-white
-                  backdrop-blur-md
-                  sm:left-7
-                  sm:top-7
-                "
-              >
-                27 August 2026
-              </div>
-
-              {/* Bottom Venue Information */}
+              {/* Floating venue label */}
 
               <div
                 className="
@@ -276,63 +234,46 @@ function Venue() {
                   bottom-5
                   left-5
                   right-5
-                  rounded-[1.75rem]
+                  rounded-[1.5rem]
                   border
-                  border-white/25
-                  bg-white/10
-                  p-6
+                  border-white/30
+                  bg-white/15
+                  p-5
                   text-white
                   backdrop-blur-xl
                   sm:bottom-7
                   sm:left-7
                   sm:right-7
-                  sm:p-7
                 "
               >
                 <p
                   className="
                     text-[9px]
-                    font-medium
                     uppercase
-                    tracking-[0.35em]
-                    text-white/75
+                    tracking-[0.3em]
+                    text-white/80
                   "
                 >
                   Our Celebration
                 </p>
 
-                <h3
+                <p
                   className="
-                    mt-3
+                    mt-2
                     font-serif
-                    text-3xl
+                    text-2xl
                     font-light
-                    sm:text-4xl
+                    sm:text-3xl
                   "
                 >
                   Avenra Gardens
-                </h3>
-
-                <div
-                  className="
-                    mt-4
-                    flex
-                    items-center
-                    gap-2
-                    text-sm
-                    text-white/80
-                  "
-                >
-                  <MapPin size={15} strokeWidth={1.5} />
-
-                  <span>Negombo, Sri Lanka</span>
-                </div>
+                </p>
               </div>
             </div>
           </motion.div>
 
           {/* =========================================
-              RIGHT SIDE
+              VENUE DETAILS
           ========================================== */}
 
           <motion.div
@@ -356,13 +297,11 @@ function Venue() {
             className="
               flex
               flex-col
-              gap-6
+              gap-5
               lg:col-span-5
             "
           >
-            {/* =========================================
-                INFORMATION CARD
-            ========================================== */}
+            {/* Information Card */}
 
             <div
               className="
@@ -371,7 +310,7 @@ function Venue() {
                 border-[#F0DDE2]
                 bg-[#FCECEF]/60
                 p-2
-                shadow-[0_25px_80px_rgba(169,87,112,0.07)]
+                shadow-[0_25px_80px_rgba(169,87,112,0.06)]
                 backdrop-blur-xl
               "
             >
@@ -380,40 +319,36 @@ function Venue() {
                   rounded-[2rem]
                   border
                   border-white/80
-                  bg-white/75
+                  bg-white/70
                   p-7
                   backdrop-blur-xl
                   sm:p-9
                 "
               >
-                {/* Card Heading */}
+                <p
+                  className="
+                    text-[10px]
+                    font-medium
+                    uppercase
+                    tracking-[0.35em]
+                    text-[#A95770]
+                  "
+                >
+                  Where to find us
+                </p>
 
-                <div>
-                  <p
-                    className="
-                      text-[10px]
-                      font-medium
-                      uppercase
-                      tracking-[0.35em]
-                      text-[#A95770]
-                    "
-                  >
-                    Where to find us
-                  </p>
-
-                  <h3
-                    className="
-                      mt-4
-                      font-serif
-                      text-3xl
-                      font-light
-                      text-[#332B2E]
-                      sm:text-4xl
-                    "
-                  >
-                    Avenra Gardens
-                  </h3>
-                </div>
+                <h3
+                  className="
+                    mt-4
+                    font-serif
+                    text-3xl
+                    font-light
+                    text-[#332B2E]
+                    sm:text-4xl
+                  "
+                >
+                  Avenra Gardens
+                </h3>
 
                 {/* Location */}
 
@@ -425,14 +360,14 @@ function Venue() {
                     gap-4
                     border-b
                     border-[#F0DDE2]
-                    pb-7
+                    pb-6
                   "
                 >
                   <div
                     className="
                       flex
-                      h-12
-                      w-12
+                      h-11
+                      w-11
                       shrink-0
                       items-center
                       justify-center
@@ -448,7 +383,6 @@ function Venue() {
                     <p
                       className="
                         text-[10px]
-                        font-medium
                         uppercase
                         tracking-[0.25em]
                         text-[#A95770]
@@ -465,18 +399,18 @@ function Venue() {
                         text-[#806B70]
                       "
                     >
-                      Avenra Gardens
+                      Negombo,
                       <br />
-                      Negombo, Sri Lanka
+                      Sri Lanka
                     </p>
                   </div>
                 </div>
 
-                {/* Ceremony Time */}
+                {/* Time */}
 
                 <div
                   className="
-                    mt-7
+                    mt-6
                     flex
                     items-start
                     gap-4
@@ -485,8 +419,8 @@ function Venue() {
                   <div
                     className="
                       flex
-                      h-12
-                      w-12
+                      h-11
+                      w-11
                       shrink-0
                       items-center
                       justify-center
@@ -502,7 +436,6 @@ function Venue() {
                     <p
                       className="
                         text-[10px]
-                        font-medium
                         uppercase
                         tracking-[0.25em]
                         text-[#A95770]
@@ -519,7 +452,7 @@ function Venue() {
                         text-[#806B70]
                       "
                     >
-                      Thursday, 27 August 2026
+                      27 August 2026
                       <br />
                       7.00 PM
                     </p>
@@ -533,13 +466,13 @@ function Venue() {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{
-                    y: -3,
+                    y: -2,
                   }}
                   whileTap={{
                     scale: 0.98,
                   }}
                   className="
-                    mt-9
+                    mt-8
                     flex
                     w-full
                     items-center
@@ -555,8 +488,7 @@ function Venue() {
                     tracking-[0.2em]
                     text-white
                     shadow-[0_15px_35px_rgba(169,87,112,0.2)]
-                    transition-colors
-                    duration-300
+                    transition
                     hover:bg-[#91485F]
                   "
                 >
@@ -567,64 +499,40 @@ function Venue() {
             </div>
 
             {/* =========================================
-                MAP CARD
+                MAP
             ========================================== */}
 
             <div
               className="
+                overflow-hidden
                 rounded-[2.5rem]
                 border
                 border-[#F0DDE2]
                 bg-white
                 p-2
-                shadow-[0_25px_80px_rgba(169,87,112,0.07)]
+                shadow-[0_25px_80px_rgba(169,87,112,0.06)]
               "
             >
               <div
                 className="
-                  relative
                   overflow-hidden
                   rounded-[2rem]
                 "
               >
                 <iframe
-                  title="Avenra Gardens location on Google Maps"
-                  src="https://www.google.com/maps?q=Avenra+Gardens+Negombo+Sri+Lanka&output=embed"
+                  title="Avenra Gardens location"
+                  src="
+                    https://www.google.com/maps?q=Avenra+Gardens+Negombo+Sri+Lanka&output=embed
+                  "
                   className="
-                    h-[300px]
+                    h-[280px]
                     w-full
                     border-0
-                    sm:h-[340px]
+                    sm:h-[320px]
                   "
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-
-                {/* Map Label */}
-
-                <div
-                  className="
-                    pointer-events-none
-                    absolute
-                    bottom-4
-                    left-4
-                    rounded-full
-                    border
-                    border-white/50
-                    bg-white/80
-                    px-4
-                    py-2
-                    text-[9px]
-                    font-medium
-                    uppercase
-                    tracking-[0.2em]
-                    text-[#A95770]
-                    shadow-lg
-                    backdrop-blur-md
-                  "
-                >
-                  Avenra Gardens · Negombo
-                </div>
               </div>
             </div>
           </motion.div>
@@ -651,16 +559,15 @@ function Venue() {
             delay: 0.3,
           }}
           className="
-            mt-14
+            mt-12
             text-center
-            sm:mt-20
+            sm:mt-16
           "
         >
           <p
             className="
               font-serif
               text-lg
-              font-light
               italic
               text-[#A95770]
               sm:text-xl
@@ -675,14 +582,14 @@ function Venue() {
               flex
               items-center
               justify-center
-              gap-3
+              gap-2
             "
           >
-            <span className="h-px w-10 bg-[#E2BDC8]" />
+            <span className="h-px w-8 bg-[#E2BDC8]" />
 
             <span className="text-xs text-[#C9A86A]">♡</span>
 
-            <span className="h-px w-10 bg-[#E2BDC8]" />
+            <span className="h-px w-8 bg-[#E2BDC8]" />
           </div>
         </motion.div>
       </div>
