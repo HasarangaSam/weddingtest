@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================
+     WEDDING COLOR PALETTE
+     Bright · Romantic · Soft · Modern
+  ========================================== */
+
+  --color-wedding-white: #fffefe;
+  --color-wedding-pink: #fff0f4;
+  --color-wedding-blush: #fbdde6;
+  --color-wedding-rose: #d47f98;
+  --color-wedding-deep-rose: #b65375;
+  --color-wedding-text: #342a2f;
+  --color-wedding-gold: #d4ad63;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+
+  background: #fffefe;
+
+  color: #342a2f;
+
+  font-family: "Inter", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   BOX SIZING
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MOBILE TAP
+========================================= */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   BUTTON CURSOR
+========================================= */
+
+button {
+  cursor: pointer;
+}
