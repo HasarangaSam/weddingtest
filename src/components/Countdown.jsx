@@ -64,12 +64,12 @@ function Countdown() {
     bg-[#FFFDFB]
     px-4
     pb-12
-    pt-24
+    pt-6
     sm:px-6
     sm:pb-16
-    sm:pt-32
+    sm:pt-6
     lg:pb-20
-    lg:pt-40
+    lg:pt-6
   "
     >
       {/* =========================================
