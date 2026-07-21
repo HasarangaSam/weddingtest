@@ -1,59 +1,7 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-const weddingDate = new Date("2026-08-27T19:00:00+05:30").getTime();
-
-function calculateTimeLeft() {
-  const difference = weddingDate - new Date().getTime();
-
-  if (difference <= 0) {
-    return {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    };
-  }
-
-  return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / (1000 * 60)) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
-  };
-}
-
-const timeUnits = [
-  {
-    key: "days",
-    label: "Days",
-  },
-  {
-    key: "hours",
-    label: "Hrs",
-  },
-  {
-    key: "minutes",
-    label: "Min",
-  },
-  {
-    key: "seconds",
-    label: "Sec",
-  },
-];
-
 function Opening({ onOpen }) {
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <motion.section
       initial={{ opacity: 1 }}
@@ -219,9 +167,7 @@ function Opening({ onOpen }) {
             "
           />
 
-          {/* =========================================
-              TOP DECORATION
-          ========================================== */}
+          {/* Top decoration */}
 
           <motion.div
             initial={{
@@ -251,9 +197,7 @@ function Opening({ onOpen }) {
             <span className="h-px w-12 bg-[#D8A9B7]" />
           </motion.div>
 
-          {/* =========================================
-              INVITATION LABEL
-          ========================================== */}
+          {/* Invitation label */}
 
           <motion.p
             initial={{
@@ -282,9 +226,7 @@ function Opening({ onOpen }) {
             You are invited
           </motion.p>
 
-          {/* =========================================
-              NAMES
-          ========================================== */}
+          {/* Names */}
 
           <motion.div
             initial={{
@@ -341,9 +283,7 @@ function Opening({ onOpen }) {
             </h1>
           </motion.div>
 
-          {/* =========================================
-              WEDDING INVITATION
-          ========================================== */}
+          {/* Wedding Invitation */}
 
           <motion.p
             initial={{
@@ -369,9 +309,7 @@ function Opening({ onOpen }) {
             Wedding Invitation
           </motion.p>
 
-          {/* =========================================
-              DATE
-          ========================================== */}
+          {/* Date */}
 
           <motion.div
             initial={{
@@ -410,111 +348,7 @@ function Opening({ onOpen }) {
             <span>2026</span>
           </motion.div>
 
-          {/* =========================================
-              SMALL COUNTDOWN
-          ========================================== */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 15,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.8,
-              delay: 1.9,
-            }}
-            className="
-              relative
-              mx-auto
-              mt-8
-              max-w-sm
-            "
-          >
-            <p
-              className="
-                mb-4
-                text-center
-                text-[9px]
-                font-medium
-                uppercase
-                tracking-[0.35em]
-                text-[#A95770]
-              "
-            >
-              Counting down to forever
-            </p>
-
-            <div
-              className="
-                grid
-                grid-cols-4
-                gap-2
-                sm:gap-3
-              "
-            >
-              {timeUnits.map((unit) => (
-                <div
-                  key={unit.key}
-                  className="
-                    rounded-xl
-                    border
-                    border-[#F1DEE3]
-                    bg-[#FFFDFB]/70
-                    px-2
-                    py-3
-                    shadow-[0_8px_25px_rgba(169,87,112,0.04)]
-                  "
-                >
-                  <motion.div
-                    key={timeLeft[unit.key]}
-                    initial={{
-                      opacity: 0.4,
-                      y: -3,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    transition={{
-                      duration: 0.2,
-                    }}
-                    className="
-                      font-serif
-                      text-lg
-                      font-light
-                      tabular-nums
-                      text-[#A95770]
-                      sm:text-xl
-                    "
-                  >
-                    {String(timeLeft[unit.key]).padStart(2, "0")}
-                  </motion.div>
-
-                  <p
-                    className="
-                      mt-1
-                      text-[7px]
-                      font-medium
-                      uppercase
-                      tracking-[0.15em]
-                      text-[#806B70]
-                      sm:text-[8px]
-                    "
-                  >
-                    {unit.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* =========================================
-              OPEN BUTTON
-          ========================================== */}
+          {/* Open Button */}
 
           <motion.div
             initial={{
@@ -527,11 +361,11 @@ function Opening({ onOpen }) {
             }}
             transition={{
               duration: 0.8,
-              delay: 2.1,
+              delay: 2,
             }}
             className="
               relative
-              mt-9
+              mt-10
               flex
               justify-center
             "
@@ -546,22 +380,22 @@ function Opening({ onOpen }) {
                 scale: 0.97,
               }}
               className="
-                group
-                flex
-                items-center
-                gap-3
-                rounded-full
-                bg-[#A95770]
-                px-7
-                py-3.5
-                text-sm
-                font-medium
-                text-white
-                shadow-[0_12px_30px_rgba(169,87,112,0.25)]
-                transition-shadow
-                duration-300
-                hover:shadow-[0_16px_35px_rgba(169,87,112,0.35)]
-              "
+    group
+    flex
+    items-center
+    gap-3
+    rounded-full
+    bg-[#A95770]
+    px-7
+    py-3.5
+    text-sm
+    font-medium
+    text-white
+    shadow-[0_12px_30px_rgba(169,87,112,0.25)]
+    transition-shadow
+    duration-300
+    hover:shadow-[0_16px_35px_rgba(169,87,112,0.35)]
+  "
             >
               <span>Open Invitation</span>
 
@@ -580,9 +414,7 @@ function Opening({ onOpen }) {
             </motion.button>
           </motion.div>
 
-          {/* =========================================
-              BOTTOM DECORATION
-          ========================================== */}
+          {/* Bottom decoration */}
 
           <motion.div
             initial={{
@@ -593,11 +425,11 @@ function Opening({ onOpen }) {
             }}
             transition={{
               duration: 1,
-              delay: 2.3,
+              delay: 2.2,
             }}
             className="
               relative
-              mt-9
+              mt-10
               flex
               items-center
               justify-center
