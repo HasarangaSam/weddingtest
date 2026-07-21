@@ -68,7 +68,6 @@ function WeddingTimeline() {
       {/* =========================================
 BACKGROUND DECORATION
 ========================================== */}
-      ```
       <motion.div
         initial={{
           opacity: 0,

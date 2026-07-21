@@ -52,92 +52,39 @@ function StoryCard({ item, index }) {
       <motion.div
         initial={{
           opacity: 0,
-          x: item.position === "left" ? -50 : 50,
+          x: item.position === "left" ? -35 : 35,
+          scale: 0.96,
         }}
-        whileInView={{
-          opacity: 1,
-          x: 0,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.25,
-        }}
+        whileInView={{ opacity: 1, x: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
         transition={{
-          duration: 0.9,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 1.4,
+          delay: index * 0.08,
+          ease: [0.16, 1, 0.3, 1],
         }}
-        className="
-          relative
-          overflow-hidden
-          rounded-[2rem]
-          bg-white
-          p-2
-          shadow-[0_20px_60px_rgba(169,87,112,0.08)]
-        "
+        className=" relative overflow-hidden rounded-[2rem] bg-white p-2 shadow-[0_20px_60px_rgba(169,87,112,0.08)] "
       >
-        <div
-          className="
-            relative
-            h-[360px]
-            overflow-hidden
-            rounded-[1.6rem]
-            sm:h-[450px]
-          "
-        >
+        {" "}
+        <div className=" relative h-[360px] overflow-hidden rounded-[1.6rem] sm:h-[450px] ">
+          {" "}
           <motion.img
             src={item.image}
             alt={item.title}
-            whileHover={{
-              scale: 1.05,
-            }}
-            transition={{
-              duration: 0.8,
-              ease: "easeOut",
-            }}
-            className="
-              h-full
-              w-full
-              object-cover
-            "
-          />
-
-          {/* Image overlay */}
-
-          <div
-            className="
-              absolute
-              inset-0
-              bg-gradient-to-t
-              from-black/20
-              to-transparent
-            "
-          />
-
-          {/* Image number */}
-
-          <div
-            className="
-              absolute
-              left-5
-              top-5
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-full
-              border
-              border-white/40
-              bg-white/20
-              text-xs
-              font-medium
-              text-white
-              backdrop-blur-md
-            "
-          >
-            0{index + 1}
-          </div>
-        </div>
+            initial={{ scale: 1.08 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ scale: 1.04 }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className=" h-full w-full object-cover "
+          />{" "}
+          {/* Image overlay */}{" "}
+          <div className=" pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent " />{" "}
+          {/* Image number */}{" "}
+          <div className=" absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/20 text-xs font-medium text-white backdrop-blur-md ">
+            {" "}
+            0{index + 1}{" "}
+          </div>{" "}
+        </div>{" "}
       </motion.div>
 
       {/* =========================================
