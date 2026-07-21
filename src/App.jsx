@@ -43,6 +43,7 @@ function App() {
             <Hero />
             <Countdown />
             <WeddingDetails />
+            <Moments />
             <WeddingTimeline />
             <Venue />
             <RSVP />
