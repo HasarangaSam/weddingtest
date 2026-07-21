@@ -41,12 +41,9 @@ function App() {
           <MusicPlayer isPlaying={invitationOpened} />
           <main>
             <Hero />
-            <Couple />
-            <OurStory />
-            <WeddingDetails />
             <Countdown />
+            <WeddingDetails />
             <WeddingTimeline />
-            <Moments />
             <Venue />
             <RSVP />
             <Footer />
