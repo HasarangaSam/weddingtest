@@ -918,11 +918,7 @@ function RSVP() {
                       "
                     >
                       {formData.attending === "yes"
-                        ? `We're so happy you'll be joining us with ${
-                            formData.guests
-                          } ${
-                            formData.guests === "1" ? "guest" : "guests"
-                          }. We can't wait to celebrate this special day with you.`
+                        ? `We're so happy you'll be joining us. We can't wait to celebrate this special day with you.`
                         : "We're sorry you won't be able to join us, but thank you for letting us know."}
                     </p>
 
