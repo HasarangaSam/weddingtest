@@ -30,7 +30,6 @@ function WeddingIntroVideo({ onComplete }) {
     >
       <video
         autoPlay
-        muted
         playsInline
         preload="auto"
         onEnded={onComplete}
