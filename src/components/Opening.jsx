@@ -1,33 +1,15 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-
-import envelopImage from "../assets/envelop.jpg";
-import sealImage from "../assets/seal.jpg";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 function Opening({ onOpen }) {
-  const [isOpening, setIsOpening] = useState(false);
-
-  const handleOpen = () => {
-    // Prevent multiple clicks during transition
-    if (isOpening) return;
-
-    setIsOpening(true);
-
-    // Let the opening animation finish
-    // before revealing the main website
-    setTimeout(() => {
-      onOpen();
-    }, 1200);
-  };
-
   return (
     <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
+        scale: 1.04,
         transition: {
-          duration: 0.9,
+          duration: 0.8,
           ease: [0.76, 0, 0.24, 1],
         },
       }}
@@ -36,155 +18,183 @@ function Opening({ onOpen }) {
         inset-0
         z-50
         flex
-        min-h-[100dvh]
+        min-h-screen
         items-center
         justify-center
         overflow-hidden
-        bg-[#F8F3EE]
+        bg-[#FFFDFB]
         px-5
-        py-5
-        sm:px-8
-        sm:py-8
+        py-8
       "
     >
       {/* =========================================
-          SOFT AMBIENT BACKGROUND
+          BACKGROUND DECORATIONS
       ========================================== */}
 
       <motion.div
-        initial={{
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          opacity: 0.7,
-          scale: 1,
-        }}
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{
-          duration: 2,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 1.2,
+          ease: "easeOut",
         }}
         className="
-          pointer-events-none
           absolute
-          -left-32
-          -top-32
-          h-80
-          w-80
+          -left-24
+          -top-24
+          h-72
+          w-72
           rounded-full
-          bg-[#F4DDE3]
-          blur-[100px]
+          bg-[#FCECEF]
+          blur-3xl
         "
       />
 
       <motion.div
-        initial={{
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          opacity: 0.6,
-          scale: 1,
-        }}
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{
-          duration: 2,
-          delay: 0.25,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 1.2,
+          delay: 0.2,
+          ease: "easeOut",
         }}
         className="
-          pointer-events-none
           absolute
-          -bottom-32
-          -right-32
-          h-96
-          w-96
+          -bottom-24
+          -right-24
+          h-80
+          w-80
           rounded-full
-          bg-[#EFD9D0]
-          blur-[110px]
+          bg-[#F6DDE3]
+          blur-3xl
+        "
+      />
+
+      {/* Small decorative circles */}
+
+      <div
+        className="
+          absolute
+          left-[10%]
+          top-[18%]
+          h-2
+          w-2
+          rounded-full
+          bg-[#C98296]
+          opacity-50
+        "
+      />
+
+      <div
+        className="
+          absolute
+          right-[12%]
+          top-[25%]
+          h-3
+          w-3
+          rounded-full
+          bg-[#C9A86A]
+          opacity-50
+        "
+      />
+
+      <div
+        className="
+          absolute
+          bottom-[20%]
+          left-[15%]
+          h-3
+          w-3
+          rounded-full
+          bg-[#C98296]
+          opacity-40
         "
       />
 
       {/* =========================================
-          MAIN CONTENT
+          INVITATION CARD
       ========================================== */}
 
       <motion.div
         initial={{
           opacity: 0,
-          y: 35,
+          y: 40,
+          scale: 0.96,
         }}
         animate={{
-          opacity: isOpening ? 0 : 1,
-          y: isOpening ? -15 : 0,
-          scale: isOpening ? 1.025 : 1,
+          opacity: 1,
+          y: 0,
+          scale: 1,
         }}
         transition={{
-          duration: isOpening ? 1.05 : 1.2,
+          duration: 1,
+          delay: 0.2,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="
           relative
           z-10
-          flex
           w-full
-          max-w-md
-          flex-col
-          items-center
+          max-w-xl
         "
       >
-        {/* =========================================
-            TOP TYPOGRAPHY
-        ========================================== */}
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: -25,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 1,
-            delay: 0.4,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <div
           className="
-            flex
-            flex-col
-            items-center
-            text-center
+            relative
+            overflow-hidden
+            rounded-[2.5rem]
+            border
+            border-white/80
+            bg-white/70
+            px-7
+            py-14
+            shadow-[0_25px_80px_rgba(169,87,112,0.12)]
+            backdrop-blur-xl
+            sm:px-12
+            sm:py-16
           "
         >
-          {/* Ornamental divider */}
+          {/* Inner border */}
+
+          <div
+            className="
+              pointer-events-none
+              absolute
+              inset-3
+              rounded-[2rem]
+              border
+              border-[#F6DDE3]/70
+            "
+          />
+
+          {/* Top decoration */}
 
           <motion.div
             initial={{
               opacity: 0,
-              scaleX: 0,
+              y: -10,
             }}
             animate={{
               opacity: 1,
-              scaleX: 1,
+              y: 0,
             }}
             transition={{
-              duration: 1,
-              delay: 0.55,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.8,
+              delay: 0.7,
             }}
             className="
-              mb-4
+              relative
               flex
               items-center
+              justify-center
               gap-3
             "
           >
-            <span className="h-px w-10 bg-[#C9A86A]/60" />
+            <span className="h-px w-12 bg-[#D8A9B7]" />
 
-            <span className="text-xs text-[#B88754]">❦</span>
+            <Sparkles size={16} strokeWidth={1.5} className="text-[#C9A86A]" />
 
-            <span className="h-px w-10 bg-[#C9A86A]/60" />
+            <span className="h-px w-12 bg-[#D8A9B7]" />
           </motion.div>
 
           {/* Invitation label */}
@@ -192,66 +202,36 @@ function Opening({ onOpen }) {
           <motion.p
             initial={{
               opacity: 0,
-              letterSpacing: "0.2em",
-            }}
-            animate={{
-              opacity: 1,
-              letterSpacing: "0.38em",
-            }}
-            transition={{
-              duration: 1.2,
-              delay: 0.7,
-              ease: "easeOut",
-            }}
-            className="
-              text-[9px]
-              font-medium
-              uppercase
-              text-[#8E626E]
-              sm:text-[10px]
-            "
-          >
-            You are cordially invited
-          </motion.p>
-
-          {/* Couple Names */}
-
-          <motion.h1
-            initial={{
-              opacity: 0,
               y: 15,
-              scale: 0.97,
             }}
             animate={{
               opacity: 1,
               y: 0,
-              scale: 1,
             }}
             transition={{
-              duration: 1.1,
+              duration: 0.8,
               delay: 0.9,
-              ease: [0.22, 1, 0.36, 1],
             }}
             className="
-              mt-3
-              font-serif
-              text-[2.35rem]
-              font-normal
-              leading-none
-              tracking-[0.02em]
-              text-[#392E31]
-              sm:text-5xl
+              relative
+              mt-8
+              text-center
+              text-[10px]
+              font-medium
+              uppercase
+              tracking-[0.4em]
+              text-[#A95770]
             "
           >
-            Binura & Upeksha
-          </motion.h1>
+            You are invited
+          </motion.p>
 
-          {/* Wedding Invitation */}
+          {/* Names */}
 
-          <motion.p
+          <motion.div
             initial={{
               opacity: 0,
-              y: 10,
+              y: 20,
             }}
             animate={{
               opacity: 1,
@@ -259,16 +239,71 @@ function Opening({ onOpen }) {
             }}
             transition={{
               duration: 0.9,
-              delay: 1.15,
+              delay: 1.1,
+            }}
+            className="relative mt-6 text-center"
+          >
+            <h1
+              className="
+                font-serif
+                text-5xl
+                font-light
+                tracking-wide
+                text-[#332B2E]
+                sm:text-6xl
+              "
+            >
+              Binura
+            </h1>
+
+            <div
+              className="
+                my-2
+                font-serif
+                text-3xl
+                font-light
+                italic
+                text-[#C98296]
+              "
+            >
+              &
+            </div>
+
+            <h1
+              className="
+                font-serif
+                text-5xl
+                font-light
+                tracking-wide
+                text-[#332B2E]
+                sm:text-6xl
+              "
+            >
+              Upeksha
+            </h1>
+          </motion.div>
+
+          {/* Wedding Invitation */}
+
+          <motion.p
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.8,
+              delay: 1.5,
             }}
             className="
-              mt-3
+              relative
+              mt-7
+              text-center
               font-serif
-              text-base
+              text-lg
               italic
-              tracking-wide
               text-[#806B70]
-              sm:text-lg
             "
           >
             Wedding Invitation
@@ -286,329 +321,129 @@ function Opening({ onOpen }) {
               y: 0,
             }}
             transition={{
-              duration: 0.9,
-              delay: 1.35,
+              duration: 0.8,
+              delay: 1.7,
             }}
             className="
-              mt-3
+              relative
+              mt-8
               flex
               items-center
-              gap-3
-              font-serif
-              text-[11px]
-              tracking-[0.3em]
+              justify-center
+              gap-4
+              text-xs
+              uppercase
+              tracking-[0.25em]
               text-[#806B70]
             "
           >
             <span>27</span>
 
-            <span className="text-[#B88754]">•</span>
+            <span className="h-1 w-1 rounded-full bg-[#C98296]" />
 
             <span>08</span>
 
-            <span className="text-[#B88754]">•</span>
+            <span className="h-1 w-1 rounded-full bg-[#C98296]" />
 
             <span>2026</span>
           </motion.div>
-        </motion.div>
 
-        {/* =========================================
-            ENVELOPE
-        ========================================== */}
+          {/* Open Button */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 35,
-            scale: 0.94,
-          }}
-          animate={{
-            opacity: isOpening ? 0 : 1,
-            y: isOpening ? -10 : 0,
-            scale: isOpening ? 1.02 : 1,
-          }}
-          transition={{
-            duration: isOpening ? 1 : 1.3,
-            delay: isOpening ? 0 : 1.15,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="
-            relative
-            mt-6
-            w-full
-            sm:mt-8
-          "
-        >
-          {/* Envelope */}
-
-          <motion.div
-            animate={{
-              y: isOpening ? -4 : 0,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="
-              relative
-              mx-auto
-              w-full
-              overflow-hidden
-              rounded-xl
-              shadow-[0_25px_60px_rgba(72,42,48,0.18)]
-              sm:rounded-2xl
-            "
-          >
-            <img
-              src={envelopImage}
-              alt="Elegant wedding envelope"
-              draggable="false"
-              className="
-                block
-                h-auto
-                w-full
-                select-none
-                object-cover
-              "
-            />
-
-            {/* =====================================
-                WAX SEAL
-            ====================================== */}
-
-            <motion.button
-              type="button"
-              onClick={handleOpen}
-              disabled={isOpening}
-              aria-label="Open wedding invitation"
-              animate={
-                isOpening
-                  ? {
-                      scale: 0.78,
-                      y: 5,
-                      opacity: 0.9,
-                    }
-                  : {
-                      scale: 1,
-                      y: 0,
-                      opacity: 1,
-                    }
-              }
-              whileHover={
-                !isOpening
-                  ? {
-                      scale: 1.06,
-                    }
-                  : undefined
-              }
-              whileTap={
-                !isOpening
-                  ? {
-                      scale: 0.86,
-                      y: 3,
-                    }
-                  : undefined
-              }
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 20,
-                mass: 0.7,
-              }}
-              className="
-                absolute
-                left-1/2
-                top-1/2
-                flex
-                -translate-x-1/2
-                -translate-y-1/2
-                items-center
-                justify-center
-                rounded-full
-                outline-none
-                disabled:cursor-default
-              "
-            >
-              {/* Seal shadow */}
-
-              <motion.span
-                animate={
-                  isOpening
-                    ? {
-                        opacity: 0,
-                        scale: 1.5,
-                      }
-                    : {
-                        opacity: [0.25, 0.4, 0.25],
-                        scale: [1, 1.05, 1],
-                      }
-                }
-                transition={{
-                  duration: isOpening ? 0.7 : 2.8,
-                  repeat: isOpening ? 0 : Infinity,
-                  ease: "easeInOut",
-                }}
-                className="
-                  absolute
-                  inset-[-5px]
-                  rounded-full
-                  bg-[#5B303C]
-                  blur-md
-                "
-              />
-
-              {/* Seal image */}
-
-              <motion.img
-                src={sealImage}
-                alt=""
-                draggable="false"
-                animate={
-                  isOpening
-                    ? {
-                        scale: 0.94,
-                        rotate: -3,
-                      }
-                    : {
-                        scale: [1, 1.025, 1],
-                        rotate: 0,
-                      }
-                }
-                transition={{
-                  duration: isOpening ? 0.45 : 3,
-                  repeat: isOpening ? 0 : Infinity,
-                  ease: "easeInOut",
-                }}
-                className="
-                  relative
-                  h-[4.75rem]
-                  w-[4.75rem]
-                  select-none
-                  rounded-full
-                  object-cover
-                  shadow-[0_7px_18px_rgba(60,30,40,0.32)]
-                  sm:h-24
-                  sm:w-24
-                "
-              />
-            </motion.button>
-          </motion.div>
-        </motion.div>
-
-        {/* =========================================
-            INSTRUCTION
-        ========================================== */}
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 15,
-          }}
-          animate={{
-            opacity: isOpening ? 0 : 1,
-            y: isOpening ? 10 : 0,
-          }}
-          transition={{
-            duration: 0.7,
-            delay: isOpening ? 0 : 1.8,
-          }}
-          className="
-            mt-4
-            flex
-            flex-col
-            items-center
-            text-center
-            sm:mt-5
-          "
-        >
-          {/* Animated indicator */}
-
-          <motion.div
-            animate={{
-              y: [0, 4, 0],
-              opacity: [0.6, 1, 0.6],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="
-              mb-2
-              text-xs
-              text-[#B88754]
-            "
-          >
-            ↓
-          </motion.div>
-
-          <p
-            className="
-              font-serif
-              text-sm
-              font-medium
-              italic
-              tracking-[0.08em]
-              text-[#6F5159]
-            "
-          >
-            Touch the seal to reveal
-          </p>
-
-          <p
-            className="
-              mt-1
-              font-serif
-              text-[11px]
-              tracking-wide
-              text-[#9A7D83]
-            "
-          >
-            Your invitation awaits
-          </p>
-        </motion.div>
-      </motion.div>
-
-      {/* =========================================
-          SOFT LIGHT REVEAL
-
-          Appears after seal is touched and
-          creates a smooth transition into
-          the actual wedding website.
-      ========================================== */}
-
-      <AnimatePresence>
-        {isOpening && (
           <motion.div
             initial={{
               opacity: 0,
-              scale: 0.4,
+              y: 20,
             }}
             animate={{
-              opacity: [0, 0.25, 0.5, 0],
-              scale: [0.4, 0.8, 1.5, 2],
+              opacity: 1,
+              y: 0,
             }}
             transition={{
-              duration: 1.15,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.8,
+              delay: 2,
             }}
             className="
-              pointer-events-none
-              absolute
-              left-1/2
-              top-1/2
-              z-20
-              h-40
-              w-40
-              -translate-x-1/2
-              -translate-y-1/2
-              rounded-full
-              bg-white
-              blur-3xl
+              relative
+              mt-10
+              flex
+              justify-center
             "
-          />
-        )}
-      </AnimatePresence>
+          >
+            <motion.button
+              onClick={onOpen}
+              whileHover={{
+                y: -3,
+                scale: 1.02,
+              }}
+              whileTap={{
+                scale: 0.97,
+              }}
+              className="
+    group
+    flex
+    items-center
+    gap-3
+    rounded-full
+    bg-[#A95770]
+    px-7
+    py-3.5
+    text-sm
+    font-medium
+    text-white
+    shadow-[0_12px_30px_rgba(169,87,112,0.25)]
+    transition-shadow
+    duration-300
+    hover:shadow-[0_16px_35px_rgba(169,87,112,0.35)]
+  "
+            >
+              <span>Open Invitation</span>
+
+              <motion.span
+                animate={{
+                  x: [0, 3, 0],
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ArrowRight size={16} />
+              </motion.span>
+            </motion.button>
+          </motion.div>
+
+          {/* Bottom decoration */}
+
+          <motion.div
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            transition={{
+              duration: 1,
+              delay: 2.2,
+            }}
+            className="
+              relative
+              mt-10
+              flex
+              items-center
+              justify-center
+              gap-2
+            "
+          >
+            <span className="h-px w-8 bg-[#E6C7D0]" />
+
+            <span className="text-sm text-[#C98296]">♡</span>
+
+            <span className="h-px w-8 bg-[#E6C7D0]" />
+          </motion.div>
+        </div>
+      </motion.div>
     </motion.section>
   );
 }
