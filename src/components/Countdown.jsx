@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const weddingDate = new Date("2026-08-27T19:00:00+05:30").getTime();
+const weddingDate = new Date("2026-10-27T19:00:00+05:30").getTime();
 
 function calculateTimeLeft() {
   const difference = weddingDate - new Date().getTime();
@@ -376,7 +376,7 @@ function Countdown() {
                   sm:text-2xl
                 "
               >
-                27 August 2026
+                27 October 2026
               </p>
 
               {/* Time & Venue */}

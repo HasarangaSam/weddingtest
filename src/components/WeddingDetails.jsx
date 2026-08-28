@@ -5,7 +5,7 @@ const details = [
   {
     icon: CalendarDays,
     label: "The Date",
-    value: "27 August",
+    value: "27 October",
     subValue: "2026",
   },
   {
